@@ -1,1 +1,12 @@
 # screenCap
+- A simple screen capture tool for Linux, written in Python.
+- It uses PyQt5 for the GUI and Pillow for image processing.
+- It allows users to capture the entire screen, a specific window, or a selected area.
+- It supports saving the captured image in various formats (PNG, JPEG, BMP, etc.).
+- It provides options to copy the captured image to the clipboard or save it to a file.
+- It includes a simple GUI with buttons for capturing the screen, selecting the capture area, and saving the image.
+- It is designed to be lightweight and easy to use.
+- It is open source and available on GitHub.
+- It is compatible with Python 3.6 and above.
+- It requires PyQt5 and Pillow to be installed.
+- It can be run from the command line or as a standalone application.
