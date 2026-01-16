@@ -167,6 +167,10 @@ class ScreenCapApp:
 
         # Bind 's' key to take a full-screen screenshot
         self.root.bind('<s>', self.take_fullscreen_screenshot_event)
+        # Bind 'p' key to pause recording
+        self.root.bind('<p>', self.pause_recording_event)
+        # Bind 'c' key to resume recording
+        self.root.bind('<c>', self.resume_recording_event)
 
     def set_save_folder(self):
         folder = filedialog.askdirectory(title="Select Folder to Save Captures")
@@ -221,6 +225,22 @@ class ScreenCapApp:
             self.root.deiconify()
         self.show_temp_notification("Screenshot taken (full screen, via 's' key).", duration=1000)
 
+    def pause_recording_event(self, event=None):
+        if self.recording and not self.paused:
+            self.paused = True
+            self.pause_event.clear()
+            self.pause_start_time = time.time()
+            self.show_temp_notification("Recording Paused", 2000)
+
+    def resume_recording_event(self, event=None):
+        if self.recording and self.paused:
+            self.paused = False
+            self.pause_event.set()
+            if self.pause_start_time:
+                self.total_paused_time += time.time() - self.pause_start_time
+            self.pause_start_time = None
+            self.show_temp_notification("Recording Resumed", 2000)
+
     def start_recording_gui(self):
         if self.recording:
             messagebox.showwarning("Warning", "Already recording!")
@@ -242,7 +262,7 @@ class ScreenCapApp:
             self.paused = True
             self.pause_event.clear()
             self.pause_start_time = time.time()
-            messagebox.showinfo("Paused", "Recording paused.")
+            self.show_temp_notification("Recording Paused", 2000)
 
     def resume_recording_gui(self):
         if self.recording and self.paused:
@@ -251,7 +271,7 @@ class ScreenCapApp:
             if self.pause_start_time:
                 self.total_paused_time += time.time() - self.pause_start_time
             self.pause_start_time = None
-            messagebox.showinfo("Resumed", "Recording resumed.")
+            self.show_temp_notification("Recording Resumed", 2000)
 
     def stop_recording_gui(self):
         if self.recording:
